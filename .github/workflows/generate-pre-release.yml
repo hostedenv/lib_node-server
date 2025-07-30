@@ -151,7 +151,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: create_github_pre_release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.prerelease_version.outputs.NEW_VERSION }}
           name: Release ${{ steps.prerelease_version.outputs.NEW_VERSION }}
