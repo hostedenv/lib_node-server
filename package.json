@@ -1,6 +1,6 @@
 {
   "name": "@hostedenv/lib_node-server",
-  "version": "1.0.1",
+  "version": "1.0.2-pre.1753875572",
   "description": "Server library for NodeJs applications",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
