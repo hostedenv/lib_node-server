@@ -32,7 +32,7 @@ jobs:
           git checkout "$(echo ${{ github.event.pull_request.head.ref }} | sed -E 's|refs/[a-zA-Z]+/||')"
 
       - name: setup_node_js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
           registry-url: 'https://npm.pkg.github.com'
