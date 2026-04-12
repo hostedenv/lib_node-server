@@ -1,6 +1,6 @@
 {
   "name": "@hostedenv/lib_node-server",
-  "version": "1.0.1",
+  "version": "1.0.2-pre.1775970099",
   "description": "Server library for NodeJs applications",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -46,7 +46,7 @@
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
     "@types/jest": "^29.5.3",
-    "@types/node": "^20.4.5",
+    "@types/node": "^24.0.0",
     "@typescript-eslint/eslint-plugin": "^6.2.0",
     "@typescript-eslint/parser": "^6.2.0",
     "eslint": "^8.46.0",
