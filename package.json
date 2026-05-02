@@ -1,6 +1,6 @@
 {
   "name": "@hostedenv/lib_node-server",
-  "version": "1.0.1",
+  "version": "1.0.2-pre.1777715558",
   "description": "Server library for NodeJs applications",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -40,7 +40,7 @@
     "@hostedenv/lib_node-logger": "^1.0.1",
     "@hostedenv/lib_node-telemetry": "^1.0.1",
     "fastify": "^5.4.0",
-    "uuid": "^11.1.0"
+    "uuid": "^14.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
