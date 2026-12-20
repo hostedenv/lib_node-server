@@ -46,6 +46,9 @@ export class FastifyRouter implements IRouter {
    * Register a route for a specific HTTP method
    */
   route(method: HttpMethod, path: string, handler: IHandler | HandlerFunction): IRouter {
+    if (method === 'TRACE') {
+      return this;
+    }
     const fullPath = this.getFullPath(path);
     this.fastify.route({
       method,
@@ -102,8 +105,8 @@ export class FastifyRouter implements IRouter {
     return this.route('OPTIONS', path, handler);
   }
 
-  trace(path: string, handler: IHandler | HandlerFunction): IRouter {
-    return this.route('TRACE', path, handler);
+  trace(_path: string, _handler: IHandler | HandlerFunction): IRouter {
+    return this;
   }
 
   /**
@@ -139,7 +142,11 @@ export class FastifyRouter implements IRouter {
    */
   private createContext(req: any): RequestContext {
     const requestId = uuidV4();
-    const traceId = req.headers['x-trace-id'] || uuidV4();
+    const incomingTraceId = req.headers['x-trace-id'];
+    const traceId =
+      typeof incomingTraceId === 'string' && /^[A-Za-z0-9._-]{1,128}$/.test(incomingTraceId)
+        ? incomingTraceId
+        : uuidV4();
     return new RequestContext(this.appName, this.appVersion, this.environment, traceId, requestId);
   }
 
@@ -169,6 +176,10 @@ export class FastifyRouter implements IRouter {
     }
 
     if (response.redirectUrl) {
+      if (!isSafeRedirect(response.redirectUrl)) {
+        void reply.code(400).send({ error: 'invalid_redirect' });
+        return;
+      }
       void reply.redirect(response.redirectUrl);
     }
 
@@ -257,4 +268,14 @@ export class FastifyRouter implements IRouter {
     const normalizedPath = path && !path.startsWith('/') ? `/${path}` : path;
     return `${this.prefix}${normalizedPath}`;
   }
+}
+
+function isSafeRedirect(url: string): boolean {
+  return (
+    url.startsWith('/') &&
+    !url.startsWith('//') &&
+    !url.includes('\\') &&
+    !url.includes('\n') &&
+    !url.includes('\r')
+  );
 }

@@ -152,7 +152,10 @@ export class FastifyServer implements IServer {
    */
   private configurePlugins(): void {
     if (this.config.cors) {
-      const corsOptions = typeof this.config.cors === 'object' ? this.config.cors : {};
+      const corsOptions =
+        typeof this.config.cors === 'object'
+          ? this.config.cors
+          : { origin: false };
       void this.fastifyInstance.register(import('@fastify/cors'), corsOptions);
     }
 
